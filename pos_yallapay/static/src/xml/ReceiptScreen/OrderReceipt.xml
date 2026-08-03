@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="YallapayDetails" owl="1">
+        <div t-if="line.yallapay_paymentId">
+            <span class="pos-receipt-left-align">Payment ID</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_paymentId"/></span>
+        </div>
+        <div t-if="line.yallapay_paymentRequestId">
+            <span class="pos-receipt-left-align">Payment Request ID</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_paymentRequestId"/></span>
+        </div>
+        <div t-if="line.yallapay_paymentStatus">
+            <span class="pos-receipt-left-align">Payment Status</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_paymentStatus"/></span>
+        </div>
+        <div t-if="line.yallapay_paymentAmount">
+            <span class="pos-receipt-left-align">Payment Amount</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_paymentAmount"/></span>
+        </div>
+        <div t-if="line.yallapay_paymentCurrency">
+            <span class="pos-receipt-left-align">Payment Currency</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_paymentCurrency"/></span>
+        </div>
+        <div t-if="line.yallapay_refundId">
+            <span class="pos-receipt-left-align">YallaPay Refunded ID</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundId"/></span>
+        </div>
+        <div t-if="line.yallapay_refundAmount">
+            <span class="pos-receipt-left-align">YallaPay Refunded Amount</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundAmount"/></span>
+        </div>
+        <div t-if="line.yallapay_refundCurrency">
+            <span class="pos-receipt-left-align">YallaPay Refunded Currency</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundCurrency"/></span>
+        </div>
+    </t>
+
+    <t t-name="YallapayRefundDetails" owl="1">
+         <div t-if="line.yallapay_refundId">
+            <span class="pos-receipt-left-align">Refunded ID</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundId"/></span>
+        </div>
+        <div t-if="line.yallapay_refundAmount">
+            <span class="pos-receipt-left-align">Refunded Amount</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundAmount"/></span>
+        </div>
+        <div t-if="line.yallapay_refundCurrency">
+            <span class="pos-receipt-left-align">Refunded Currency</span>
+            <span class="pos-receipt-right-align"><t t-raw="line.yallapay_refundCurrency"/></span>
+        </div>
+     </t>
+
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('before-footer')]" position="after">
+            <t t-foreach="paymentLines" t-as="line" t-key="line.cid">
+                <t t-if="line.yallapay_paymentId">
+                    <div style="width:100%;border-bottom:1px dotted;"/>
+                    <div style="text-align:center;">YallaPay</div>
+                    <t t-call="YallapayDetails"/>
+                    <div style="width:100%;border-bottom:1px dotted;"/>
+                </t>
+                <t t-if="line.yallapay_refundId">
+                    <div style="width:100%;border-bottom:1px dotted;"/>
+                    <div style="text-align:center;">YallaPay</div>
+                    <t t-call="YallapayRefundDetails"/>
+                    <div style="width:100%;border-bottom:1px dotted;"/>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

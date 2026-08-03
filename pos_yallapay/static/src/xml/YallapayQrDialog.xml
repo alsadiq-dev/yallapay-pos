@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_yallapay.YallapayQrDialog" owl="1">
+        <Dialog title="'Scan to Pay'" size="'md'">
+            <div class="text-center p-4" style="text-align: center;">
+                <img t-att-src="qrcodeUrl" alt="Payment QR Code" class="img-fluid mx-auto d-block" style="width: 300px; height: 300px; margin: 0 auto;"/>
+                <div class="mt-4 font-weight-bold" style="margin-top: 20px; font-size: 16px; font-weight: bold;">
+                    Please ask the customer to scan the QR code to complete the payment.
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary button" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
