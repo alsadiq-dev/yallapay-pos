@@ -18,7 +18,7 @@ Key Features:
 * Support for multi-register retail stores & food courts
 * Automated transaction validation & cash/card fallback options
     """,
-    'author': "YallaPay Integration",
+    'author': "ALSADIQ",
     'website': "https://yallapaysudan.com",
     'support': "support@yallapaysudan.com",
     'category': 'Sales/Point of Sale',
